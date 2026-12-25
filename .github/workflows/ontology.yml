@@ -1,0 +1,14 @@
+name: ontology-shacl
+on:
+  push:
+  pull_request:
+jobs:
+  shacl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyshacl==0.40.2 rdflib
+      - run: python3 ontology/ci_check.py
