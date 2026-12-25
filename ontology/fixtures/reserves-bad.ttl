@@ -1,0 +1,3 @@
+@prefix mc: <https://mining-proto.example/ontology#> .
+mc:res_inf a mc:Resource ; mc:category "Inferred" .
+mc:resv_bad a mc:Reserve ; mc:category "Proven" ; mc:derivedFrom mc:res_inf .

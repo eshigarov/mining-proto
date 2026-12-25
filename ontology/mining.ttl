@@ -1,0 +1,2374 @@
+@prefix mc: <https://mining-proto.example/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Сгенерировано scripts/gen_ontology_ttl.py. Источник: src/data/minechain.ts (153 класса / 235 связей).
+# Пространство имён: https://mining-proto.example/ontology#
+
+mc:Layer_base a mc:Layer ;
+  skos:prefLabel "Верхний уровень и стандарты"@ru ;
+  mc:layerId "base" .
+
+mc:Layer_geo a mc:Layer ;
+  skos:prefLabel "Геология"@ru ;
+  mc:layerId "geo" .
+
+mc:Layer_ogr a mc:Layer ;
+  skos:prefLabel "ОГР · открытые горные работы"@ru ;
+  mc:layerId "ogr" .
+
+mc:Layer_pgr a mc:Layer ;
+  skos:prefLabel "ПГР · подземные горные работы"@ru ;
+  mc:layerId "pgr" .
+
+mc:Layer_flow a mc:Layer ;
+  skos:prefLabel "Транспорт и потоки"@ru ;
+  mc:layerId "flow" .
+
+mc:Layer_of a mc:Layer ;
+  skos:prefLabel "ОФ · переработка и качество"@ru ;
+  mc:layerId "of" .
+
+mc:Layer_toir a mc:Layer ;
+  skos:prefLabel "ТОиР и активы"@ru ;
+  mc:layerId "toir" .
+
+mc:Layer_org a mc:Layer ;
+  skos:prefLabel "Люди, смены, безопасность"@ru ;
+  mc:layerId "org" .
+
+mc:Layer_asu a mc:Layer ;
+  skos:prefLabel "Управление · АСУП"@ru ;
+  mc:layerId "asu" .
+
+mc:C_contour a owl:Class, mc:Class ;
+  skos:prefLabel "Контур"@ru ;
+  skos:definition "Верхний уровень деления компании: ОГР, ПГР, ОФ."@ru ;
+  mc:layer "base" ;
+  mc:inLayer mc:Layer_base .
+
+mc:C_site a owl:Class, mc:Class ;
+  skos:prefLabel "Площадка"@ru ;
+  skos:definition "Разрез, рудник, фабрика — производственная площадка контура."@ru ;
+  mc:layer "base" ;
+  mc:inLayer mc:Layer_base .
+
+mc:C_section a owl:Class, mc:Class ;
+  skos:prefLabel "Участок / передел"@ru ;
+  skos:definition "Передел внутри площадки: забой, дробление, измельчение, сорбция."@ru ;
+  mc:layer "base" ;
+  mc:inLayer mc:Layer_base .
+
+mc:C_standard a owl:Class, mc:Class ;
+  skos:prefLabel "Стандарт"@ru ;
+  skos:definition "Нормативная основа: горные стандарты ISO/TC 82 (19434, 17757, 19426, 22932, 20305), CRIRSCO/JORC/ГКЗ, ICMM CCM, GISTM, плюс ISO 14224, EN 13306, ISO 55001, ISO 31000, IEC 61025, ISO 10816-3, ISO 22400, IEC 62264."@ru ;
+  mc:layer "base" ;
+  mc:inLayer mc:Layer_base .
+
+mc:C_doc a owl:Class, mc:Class ;
+  skos:prefLabel "Регламент / документ"@ru ;
+  skos:definition "Документ-основание: проект БВР, регламент ТО, отчёт по запасам."@ru ;
+  mc:layer "base" ;
+  mc:inLayer mc:Layer_base .
+
+mc:C_deposit a owl:Class, mc:Class ;
+  skos:prefLabel "Месторождение"@ru ;
+  skos:definition "Объект геологии: запасы, литология, содержание."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_blockmodel a owl:Class, mc:Class ;
+  skos:prefLabel "Блочная модель"@ru ;
+  skos:definition "Сетка блоков 20×20×8 м внутри контура карьера; атрибуты литологии, Au, класса запасов."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_block a owl:Class, mc:Class ;
+  skos:prefLabel "Блок"@ru ;
+  skos:definition "Элемент блочной модели; имеет литологию, сорт, запас, горизонт."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_stratum a owl:Class, mc:Class ;
+  skos:prefLabel "Слой (стратиграфия)"@ru ;
+  skos:definition "Песчаник 0–16 м, торф/глина 16–24 м, пески продуктивные 24–48 м, скала 48–64 м."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_lithology a owl:Class, mc:Class ;
+  skos:prefLabel "Литология"@ru ;
+  skos:definition "Порода слоя: песчаник, торф, пески, скала."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_gsurface a owl:Class, mc:Class ;
+  skos:prefLabel "Геологическая поверхность"@ru ;
+  skos:definition "Кровля/подошва слоя, построенная по скважинам."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_fault a owl:Class, mc:Class ;
+  skos:prefLabel "Разлом"@ru ;
+  skos:definition "Нарушение, смещающее слои и блоки."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_borehole a owl:Class, mc:Class ;
+  skos:prefLabel "Скважина"@ru ;
+  skos:definition "10 скважин 101–110 по сети 50×50 м, глубина 56–65 м."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_interval a owl:Class, mc:Class ;
+  skos:prefLabel "Интервал скважины"@ru ;
+  skos:definition "Отрезок ствола с одной литологией и содержанием."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_sample a owl:Class, mc:Class ;
+  skos:prefLabel "Проба"@ru ;
+  skos:definition "Отбор по интервалу; лабораторная проба песков."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_assay a owl:Class, mc:Class ;
+  skos:prefLabel "Анализ"@ru ;
+  skos:definition "Результат опробования: Au г/м³, Fe, SiO2, влажность."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_oreclass a owl:Class, mc:Class ;
+  skos:prefLabel "Сорт / класс"@ru ;
+  skos:definition "Классы Au: B > 1,6; C1 1,0–1,6; C2 0,5–1,0; вскрыша < 0,5 г/м³."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_reserve a owl:Class, mc:Class ;
+  skos:prefLabel "Запас"@ru ;
+  skos:definition "Объём и тоннаж по классу и горизонту."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_pit a owl:Class, mc:Class ;
+  skos:prefLabel "Карьер"@ru ;
+  skos:definition "Выработка 172×122 м с бухтой, 8 уступов по 8 м, серпантин-съезд."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_bench a owl:Class, mc:Class ;
+  skos:prefLabel "Уступ"@ru ;
+  skos:definition "Горизонт карьера −8…−64 м; площадка и откос."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_face a owl:Class, mc:Class ;
+  skos:prefLabel "Забой"@ru ;
+  skos:definition "Рабочая зона экскаватора на уступе."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_blastblock a owl:Class, mc:Class ;
+  skos:prefLabel "Блок БВР"@ru ;
+  skos:definition "42 блока месяца; нарезаются из геологических блоков, 10×10×15 м."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_blast a owl:Class, mc:Class ;
+  skos:prefLabel "Взрыв"@ru ;
+  skos:definition "Массовый взрыв блока; окно 74 мин, отвод техники."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_excavator a owl:Class, mc:Class ;
+  skos:prefLabel "Экскаватор"@ru ;
+  skos:definition "16 экскаваторов (ESTAR, Hitachi, SANY, Komatsu); КИО 0,78."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_dumptruck a owl:Class, mc:Class ;
+  skos:prefLabel "Самосвал"@ru ;
+  skos:definition "42 машины, плечо 2,2–3,4 км, 4 в резерве."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_road a owl:Class, mc:Class ;
+  skos:prefLabel "Дорога"@ru ;
+  skos:definition "Съезды и откаточные пути; серпантин по бортам."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_dump a owl:Class, mc:Class ;
+  skos:prefLabel "Отвал"@ru ;
+  skos:definition "Отвал вскрыши и пустых пород."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_stockpile a owl:Class, mc:Class ;
+  skos:prefLabel "Склад"@ru ;
+  skos:definition "Склад песков и руды перед ЗИФ."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_overburden a owl:Class, mc:Class ;
+  skos:prefLabel "Вскрыша"@ru ;
+  skos:definition "Материал вскрыши: 1,24 млн м³/мес плана."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_mine a owl:Class, mc:Class ;
+  skos:prefLabel "Рудник"@ru ;
+  skos:definition "Подземные горные работы, 6 забоев."@ru ;
+  mc:layer "pgr" ;
+  mc:inLayer mc:Layer_pgr .
+
+mc:C_stope a owl:Class, mc:Class ;
+  skos:prefLabel "Забой ПГР"@ru ;
+  skos:definition "Очистной/проходческий забой рудника."@ru ;
+  mc:layer "pgr" ;
+  mc:inLayer mc:Layer_pgr .
+
+mc:C_pdm a owl:Class, mc:Class ;
+  skos:prefLabel "ПДМ"@ru ;
+  skos:definition "Погрузочно-доставочная машина, 6 ед."@ru ;
+  mc:layer "pgr" ;
+  mc:inLayer mc:Layer_pgr .
+
+mc:C_skip a owl:Class, mc:Class ;
+  skos:prefLabel "Скип"@ru ;
+  skos:definition "Скиповой подъём 2Ц-4×1.8."@ru ;
+  mc:layer "pgr" ;
+  mc:inLayer mc:Layer_pgr .
+
+mc:C_hoist a owl:Class, mc:Class ;
+  skos:prefLabel "Подъём"@ru ;
+  skos:definition "Подъёмный комплекс рудника."@ru ;
+  mc:layer "pgr" ;
+  mc:inLayer mc:Layer_pgr .
+
+mc:C_ventilation a owl:Class, mc:Class ;
+  skos:prefLabel "Вентиляция"@ru ;
+  skos:definition "ВОМ-21, проветривание забоев."@ru ;
+  mc:layer "pgr" ;
+  mc:inLayer mc:Layer_pgr .
+
+mc:C_ore a owl:Class, mc:Class ;
+  skos:prefLabel "Руда"@ru ;
+  skos:definition "Руда ПГР: 20 097 т на 25.12, план 28 000 т/мес."@ru ;
+  mc:layer "pgr" ;
+  mc:inLayer mc:Layer_pgr .
+
+mc:C_flow a owl:Class, mc:Class ;
+  skos:prefLabel "Поток"@ru ;
+  skos:definition "Материальный поток между переделами: пески, руда, вскрыша, хвосты."@ru ;
+  mc:layer "flow" ;
+  mc:inLayer mc:Layer_flow .
+
+mc:C_route a owl:Class, mc:Class ;
+  skos:prefLabel "Маршрут"@ru ;
+  skos:definition "Трасса движения потока и транспортных средств."@ru ;
+  mc:layer "flow" ;
+  mc:inLayer mc:Layer_flow .
+
+mc:C_destination a owl:Class, mc:Class ;
+  skos:prefLabel "Назначение"@ru ;
+  skos:definition "Точка приёма: отвал, склад, дробилка, фабрика."@ru ;
+  mc:layer "flow" ;
+  mc:inLayer mc:Layer_flow .
+
+mc:C_throughput a owl:Class, mc:Class ;
+  skos:prefLabel "Пропускная способность"@ru ;
+  skos:definition "Ограничение передела, т/сут или м³/сут."@ru ;
+  mc:layer "flow" ;
+  mc:inLayer mc:Layer_flow .
+
+mc:C_balance a owl:Class, mc:Class ;
+  skos:prefLabel "Баланс"@ru ;
+  skos:definition "Приход-расход: горная масса → вскрыша/навалы/пески → ЗИФ → золото/хвосты."@ru ;
+  mc:layer "flow" ;
+  mc:inLayer mc:Layer_flow .
+
+mc:C_plant a owl:Class, mc:Class ;
+  skos:prefLabel "Фабрика (ЗИФ)"@ru ;
+  skos:definition "ЗИФ Центральная: 160 000 т/мес мощность."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_crusher a owl:Class, mc:Class ;
+  skos:prefLabel "Дробление"@ru ;
+  skos:definition "ЩДС-1400, КМД-2200."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_mill a owl:Class, mc:Class ;
+  skos:prefLabel "Мельница"@ru ;
+  skos:definition "8 мельниц МШР-4000×5000; №802 в риске."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_cyclone a owl:Class, mc:Class ;
+  skos:prefLabel "Гидроциклон"@ru ;
+  skos:definition "Классификация помола."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_flotation a owl:Class, mc:Class ;
+  skos:prefLabel "Флотация"@ru ;
+  skos:definition "РИФ-25, аэраторы; №1003 засорён."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_sorption a owl:Class, mc:Class ;
+  skos:prefLabel "Сорбция"@ru ;
+  skos:definition "Колонны №1401–1402, извлечение золота."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_desorption a owl:Class, mc:Class ;
+  skos:prefLabel "Десорбция"@ru ;
+  skos:definition "Доводка до товарного золота."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_thickener a owl:Class, mc:Class ;
+  skos:prefLabel "Сгущение"@ru ;
+  skos:definition "Сгущение хвостов перед хвостохранилищем."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_tails a owl:Class, mc:Class ;
+  skos:prefLabel "Хвосты"@ru ;
+  skos:definition "Хвосты 172 816 т/мес; потери Au 0,1–0,2 г/м³."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_gold a owl:Class, mc:Class ;
+  skos:prefLabel "Золото"@ru ;
+  skos:definition "Товарное золото: 133,7 кг на 25.12 из 144,8 плана."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_reagent a owl:Class, mc:Class ;
+  skos:prefLabel "Реагент"@ru ;
+  skos:definition "Цианид, активированный уголь, флокулянты."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_parameter a owl:Class, mc:Class ;
+  skos:prefLabel "Параметр качества"@ru ;
+  skos:definition "Au г/м³, Fe, SiO2, влажность, плотность."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_limit a owl:Class, mc:Class ;
+  skos:prefLabel "Уставка / коридор"@ru ;
+  skos:definition "Допуск параметра: коридор Au, извлечение 88,5%."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_gradeclass a owl:Class, mc:Class ;
+  skos:prefLabel "Класс содержания"@ru ;
+  skos:definition "Класс Au блока/потока: B, C1, C2, вскрыша."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_recovery a owl:Class, mc:Class ;
+  skos:prefLabel "Извлечение"@ru ;
+  skos:definition "Сквозное извлечение ЗИФ, 88,5%."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_blend a owl:Class, mc:Class ;
+  skos:prefLabel "Шихтовка"@ru ;
+  skos:definition "Смешивание песков по Au в пределах коридора."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_equipment a owl:Class, mc:Class ;
+  skos:prefLabel "Агрегат"@ru ;
+  skos:definition "Единица оборудования: экскаватор, самосвал, мельница, насос."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_subunit a owl:Class, mc:Class ;
+  skos:prefLabel "Узел"@ru ;
+  skos:definition "Узел агрегата: привод, гидравлика, футеровка."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_component a owl:Class, mc:Class ;
+  skos:prefLabel "Компонент"@ru ;
+  skos:definition "Компонент узла: подшипник, насос, шестерня."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_part a owl:Class, mc:Class ;
+  skos:prefLabel "Деталь"@ru ;
+  skos:definition "Деталь: венец, гидронасос, аэратор."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_sensor a owl:Class, mc:Class ;
+  skos:prefLabel "Датчик"@ru ;
+  skos:definition "Вибрация, температура, ток, давление."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_failure a owl:Class, mc:Class ;
+  skos:prefLabel "Отказ"@ru ;
+  skos:definition "Событие отказа или предотказ."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_fmode a owl:Class, mc:Class ;
+  skos:prefLabel "Режим отказа"@ru ;
+  skos:definition "Коды ISO 14224: WEA, OHE, FOU, PRO, ORG."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_fcause a owl:Class, mc:Class ;
+  skos:prefLabel "Причина отказа"@ru ;
+  skos:definition "Корневая и системная причина (EN 13306, 5 Why)."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_fmech a owl:Class, mc:Class ;
+  skos:prefLabel "Механизм отказа"@ru ;
+  skos:definition "Механизм: износ, перегрев, засорение."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_downtime a owl:Class, mc:Class ;
+  skos:prefLabel "Простой"@ru ;
+  skos:definition "Простой оборудования/парка; 341 мин за смену."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_workorder a owl:Class, mc:Class ;
+  skos:prefLabel "Заявка / наряд"@ru ;
+  skos:definition "Сменный наряд и заявки на ремонт."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_ppr a owl:Class, mc:Class ;
+  skos:prefLabel "План ТО (ППР)"@ru ;
+  skos:definition "75 позиций ППР; ТО-1, ТО-2, ремонты."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_spare a owl:Class, mc:Class ;
+  skos:prefLabel "Запчасть"@ru ;
+  skos:definition "ЗИП: венец, гидронасос, аэратор, подшипник."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_kpi a owl:Class, mc:Class ;
+  skos:prefLabel "Показатель"@ru ;
+  skos:definition "OEE, КИО, готовность, потери; KPI контура."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_bottleneck a owl:Class, mc:Class ;
+  skos:prefLabel "Узкое место"@ru ;
+  skos:definition "Ограничение контура: актив или процесс, который держит объём."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_loss a owl:Class, mc:Class ;
+  skos:prefLabel "Потеря"@ru ;
+  skos:definition "Потеря объёма и золота в кг и рублях; считается каскадом ОГР → ПГР → ОФ."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_measure a owl:Class, mc:Class ;
+  skos:prefLabel "Мера"@ru ;
+  skos:definition "Мероприятие: эффект, срок, ответственный, impact/effort."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_decision a owl:Class, mc:Class ;
+  skos:prefLabel "Решение"@ru ;
+  skos:definition "Подтверждённое человеком действие (одна кнопка «Утвердить»)."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_memory a owl:Class, mc:Class ;
+  skos:prefLabel "Память"@ru ;
+  skos:definition "Общая память компании L4: подтверждённые решения, эффекты, уроки."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_scenario a owl:Class, mc:Class ;
+  skos:prefLabel "Сценарий"@ru ;
+  skos:definition "Что-если: изменение ограничений и пересчёт потерь."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_report a owl:Class, mc:Class ;
+  skos:prefLabel "Отчёт"@ru ;
+  skos:definition "Сводка для управления и смежников."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_agent a owl:Class, mc:Class ;
+  skos:prefLabel "ИИ-агент"@ru ;
+  skos:definition "Диагност, Планировщик, Диспетчер, Управляющий."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_role a owl:Class, mc:Class ;
+  skos:prefLabel "Роль"@ru ;
+  skos:definition "Ответственный: механик, диспетчер, геолог, обогатитель."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_survey a owl:Class, mc:Class ;
+  skos:prefLabel "Маркшейдерская съёмка"@ru ;
+  skos:definition "Поверхность карьера и объёмы; ежемесячно."@ru ;
+  mc:layer "base" ;
+  mc:inLayer mc:Layer_base .
+
+mc:C_mineplan a owl:Class, mc:Class ;
+  skos:prefLabel "План горных работ"@ru ;
+  skos:definition "Месячный и квартальный план: объёмы, горизонты, забои."@ru ;
+  mc:layer "base" ;
+  mc:inLayer mc:Layer_base .
+
+mc:C_schedule a owl:Class, mc:Class ;
+  skos:prefLabel "Календарный план"@ru ;
+  skos:definition "Гант по экскаваторам и сменам; окна взрывов и ремонтов."@ru ;
+  mc:layer "base" ;
+  mc:inLayer mc:Layer_base .
+
+mc:C_orebody a owl:Class, mc:Class ;
+  skos:prefLabel "Рудное тело"@ru ;
+  skos:definition "Геологическое тело с запасами и содержанием."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_blockattr a owl:Class, mc:Class ;
+  skos:prefLabel "Атрибут блока"@ru ;
+  skos:definition "Au, Fe, SiO2, плотность, влажность в блоке."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_geostat a owl:Class, mc:Class ;
+  skos:prefLabel "Геостатистика"@ru ;
+  skos:definition "Интерполяция содержаний (кригинг) и оценка запасов."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_drillhole a owl:Class, mc:Class ;
+  skos:prefLabel "Взрывная скважина"@ru ;
+  skos:definition "Скважина БВР: сетка, глубина, обводнённость."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_charge a owl:Class, mc:Class ;
+  skos:prefLabel "Заряд ВВ"@ru ;
+  skos:definition "Масса и тип ВВ, конструкция заряда."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_delay a owl:Class, mc:Class ;
+  skos:prefLabel "Схема замедления"@ru ;
+  skos:definition "Интервалы и порядок взрывания."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_fragmentation a owl:Class, mc:Class ;
+  skos:prefLabel "Гранулометрия взрыва"@ru ;
+  skos:definition "Кусковатость породы после взрыва (P80); влияет на дробление и мельницы — ядро mine-to-mill."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_dozer a owl:Class, mc:Class ;
+  skos:prefLabel "Бульдозер"@ru ;
+  skos:definition "Планировка отвалов и складов."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_haulcycle a owl:Class, mc:Class ;
+  skos:prefLabel "Рейс"@ru ;
+  skos:definition "Цикл самосвала: погрузка, движение, разгрузка, ожидание."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_orepass a owl:Class, mc:Class ;
+  skos:prefLabel "Рудоспуск"@ru ;
+  skos:definition "Перепуск руды из забоя на горизонт откатки."@ru ;
+  mc:layer "pgr" ;
+  mc:inLayer mc:Layer_pgr .
+
+mc:C_drift a owl:Class, mc:Class ;
+  skos:prefLabel "Выработка"@ru ;
+  skos:definition "Горная выработка рудника; проходка 498 из 620 м."@ru ;
+  mc:layer "pgr" ;
+  mc:inLayer mc:Layer_pgr .
+
+mc:C_dewatering a owl:Class, mc:Class ;
+  skos:prefLabel "Водоотлив"@ru ;
+  skos:definition "Насосные комплексы рудника, 4/4 в работе."@ru ;
+  mc:layer "pgr" ;
+  mc:inLayer mc:Layer_pgr .
+
+mc:C_conveyor a owl:Class, mc:Class ;
+  skos:prefLabel "Конвейер"@ru ;
+  skos:definition "ПТК: подача руды/песков в дробилку и на склад."@ru ;
+  mc:layer "flow" ;
+  mc:inLayer mc:Layer_flow .
+
+mc:C_rail a owl:Class, mc:Class ;
+  skos:prefLabel "ЖД-транспорт"@ru ;
+  skos:definition "Откатка руды и концентрата."@ru ;
+  mc:layer "flow" ;
+  mc:inLayer mc:Layer_flow .
+
+mc:C_stockyard a owl:Class, mc:Class ;
+  skos:prefLabel "Штабель"@ru ;
+  skos:definition "Штабель усреднения перед ЗИФ."@ru ;
+  mc:layer "flow" ;
+  mc:inLayer mc:Layer_flow .
+
+mc:C_reclaim a owl:Class, mc:Class ;
+  skos:prefLabel "Забор из склада"@ru ;
+  skos:definition "Реклеймер/погрузка из штабеля."@ru ;
+  mc:layer "flow" ;
+  mc:inLayer mc:Layer_flow .
+
+mc:C_lossflow a owl:Class, mc:Class ;
+  skos:prefLabel "Потери потока"@ru ;
+  skos:definition "Потери на переделах: простои, потери при перевалке, усушка."@ru ;
+  mc:layer "flow" ;
+  mc:inLayer mc:Layer_flow .
+
+mc:C_grindclass a owl:Class, mc:Class ;
+  skos:prefLabel "Крупность помола (P80)"@ru ;
+  skos:definition "Главный технологический параметр; влияет на извлечение."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_sag a owl:Class, mc:Class ;
+  skos:prefLabel "Мельница полусамоизмельчения"@ru ;
+  skos:definition "SAG-мельница первой стадии."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_flotcell a owl:Class, mc:Class ;
+  skos:prefLabel "Флотомашина"@ru ;
+  skos:definition "Флотационная машина, аэратор, камера."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_goldroom a owl:Class, mc:Class ;
+  skos:prefLabel "Золотая комната"@ru ;
+  skos:definition "Доводка и съём товарного золота."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_tailsdam a owl:Class, mc:Class ;
+  skos:prefLabel "Хвостохранилище"@ru ;
+  skos:definition "Укладка хвостов, оборотная вода."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_pump a owl:Class, mc:Class ;
+  skos:prefLabel "Насос"@ru ;
+  skos:definition "Насосы перекачки пульпы, воды, реагентов."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_water a owl:Class, mc:Class ;
+  skos:prefLabel "Технологическая вода"@ru ;
+  skos:definition "Оборотная вода ЗИФ, баланс 62 тыс. м³/мес."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_energy a owl:Class, mc:Class ;
+  skos:prefLabel "Электроэнергия"@ru ;
+  skos:definition "1,84 млн кВт·ч/мес; удельный расход на тонну."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_density a owl:Class, mc:Class ;
+  skos:prefLabel "Плотность пульпы"@ru ;
+  skos:definition "Плотность и вязкость пульпы в цикле измельчения."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_inspection a owl:Class, mc:Class ;
+  skos:prefLabel "Осмотр"@ru ;
+  skos:definition "Плановый/внеплановый осмотр оборудования."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_diagnostic a owl:Class, mc:Class ;
+  skos:prefLabel "Диагностика"@ru ;
+  skos:definition "Предиктивная диагностика: вибрация, температура, ток."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_telemetry a owl:Class, mc:Class ;
+  skos:prefLabel "Телеметрия"@ru ;
+  skos:definition "Поток измерений с датчиков и АСУ ГТК."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_mtbf a owl:Class, mc:Class ;
+  skos:prefLabel "Показатель надёжности"@ru ;
+  skos:definition "MTBF, MTTR, готовность, КИО по ISO 14224."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_warehouse a owl:Class, mc:Class ;
+  skos:prefLabel "Склад ЗИП"@ru ;
+  skos:definition "Склад запчастей; резерв венца, гидронасосов."@ru ;
+  mc:layer "toir" ;
+  mc:inLayer mc:Layer_toir .
+
+mc:C_shift a owl:Class, mc:Class ;
+  skos:prefLabel "Смена"@ru ;
+  skos:definition "Смена 08:00–20:00 / 20:00–08:00; наряд и приёмка."@ru ;
+  mc:layer "org" ;
+  mc:inLayer mc:Layer_org .
+
+mc:C_brigade a owl:Class, mc:Class ;
+  skos:prefLabel "Бригада"@ru ;
+  skos:definition "Экипаж экскаватора/участка/фабрики."@ru ;
+  mc:layer "org" ;
+  mc:inLayer mc:Layer_org .
+
+mc:C_employee a owl:Class, mc:Class ;
+  skos:prefLabel "Сотрудник"@ru ;
+  skos:definition "Машинист, диспетчер, механик, геолог, обогатитель."@ru ;
+  mc:layer "org" ;
+  mc:inLayer mc:Layer_org .
+
+mc:C_competence a owl:Class, mc:Class ;
+  skos:prefLabel "Компетенция"@ru ;
+  skos:definition "Допуски, обучение, квалификация."@ru ;
+  mc:layer "org" ;
+  mc:inLayer mc:Layer_org .
+
+mc:C_safety a owl:Class, mc:Class ;
+  skos:prefLabel "Охрана труда"@ru ;
+  skos:definition "Требования ОТ и промышленной безопасности."@ru ;
+  mc:layer "org" ;
+  mc:inLayer mc:Layer_org .
+
+mc:C_incident a owl:Class, mc:Class ;
+  skos:prefLabel "Инцидент"@ru ;
+  skos:definition "Микротравма, опасное событие, предпосылка."@ru ;
+  mc:layer "org" ;
+  mc:inLayer mc:Layer_org .
+
+mc:C_risk a owl:Class, mc:Class ;
+  skos:prefLabel "Риск"@ru ;
+  skos:definition "Риск по ISO 31000: вероятность × последствие."@ru ;
+  mc:layer "org" ;
+  mc:inLayer mc:Layer_org .
+
+mc:C_permit a owl:Class, mc:Class ;
+  skos:prefLabel "Наряд-допуск"@ru ;
+  skos:definition "Допуск на взрывные и огневые работы."@ru ;
+  mc:layer "org" ;
+  mc:inLayer mc:Layer_org .
+
+mc:C_training a owl:Class, mc:Class ;
+  skos:prefLabel "Обучение"@ru ;
+  skos:definition "Программы повышения квалификации."@ru ;
+  mc:layer "org" ;
+  mc:inLayer mc:Layer_org .
+
+mc:C_datasource a owl:Class, mc:Class ;
+  skos:prefLabel "Источник данных"@ru ;
+  skos:definition "АСУ ГТК, телеметрия, лаборатория, Micromine, план."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_event a owl:Class, mc:Class ;
+  skos:prefLabel "Событие (факт)"@ru ;
+  skos:definition "Запись журнала: что произошло, когда и по какому активу."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_alert a owl:Class, mc:Class ;
+  skos:prefLabel "Оповещение"@ru ;
+  skos:definition "Сигнал агенту/диспетчеру о риске или отклонении."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_forecast a owl:Class, mc:Class ;
+  skos:prefLabel "Прогноз"@ru ;
+  skos:definition "Прогноз износа, вибрации, содержания, потерь."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_approval a owl:Class, mc:Class ;
+  skos:prefLabel "Утверждение"@ru ;
+  skos:definition "Одно нажатие «Утвердить»; фиксирует решение."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_lesson a owl:Class, mc:Class ;
+  skos:prefLabel "Урок"@ru ;
+  skos:definition "Извлечённый урок из инцидента или подтверждённой меры."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_memoryrecord a owl:Class, mc:Class ;
+  skos:prefLabel "Запись памяти"@ru ;
+  skos:definition "Семантическая или эпизодическая запись с датой и источником."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_model a owl:Class, mc:Class ;
+  skos:prefLabel "Модель / алгоритм"@ru ;
+  skos:definition "Правило, ML-модель, оптимизатор, промпт агента."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_integration a owl:Class, mc:Class ;
+  skos:prefLabel "Интеграция"@ru ;
+  skos:definition "API/коннектор между системами (АСУ ГТК, 1С, Micromine)."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_provenance a owl:Class, mc:Class ;
+  skos:prefLabel "Провенанс"@ru ;
+  skos:definition "Происхождение факта: кто, откуда и когда получил (PROV-O)."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_resourceclass a owl:Class, mc:Class ;
+  skos:prefLabel "Класс запасов / ресурсов"@ru ;
+  skos:definition "JORC 2012, SAMREC, NI 43-101/CIM, CRIRSCO, классификация ГКЗ: Measured/Indicated/Inferred → Proven/Probable."@ru ;
+  mc:layer "base" ;
+  mc:inLayer mc:Layer_base .
+
+mc:C_reserveestimate a owl:Class, mc:Class ;
+  skos:prefLabel "Подсчёт запасов"@ru ;
+  skos:definition "JORC Table 1: блочная модель, плотность, разубоживание, извлечение, экономические границы."@ru ;
+  mc:layer "base" ;
+  mc:inLayer mc:Layer_base .
+
+mc:C_rockmass a owl:Class, mc:Class ;
+  skos:prefLabel "Массив горных пород"@ru ;
+  skos:definition "Классификации RMR (Bieniawski), Q (Barton), GSI (Hoek), MRMR (Laubscher)."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_slope a owl:Class, mc:Class ;
+  skos:prefLabel "Уступ и борт"@ru ;
+  skos:definition "Геомеханика бортов: углы откоса, Read & Stacey (AusIMM), мониторинг деформаций."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_blastdesign a owl:Class, mc:Class ;
+  skos:prefLabel "Проект БВР"@ru ;
+  skos:definition "Сетка скважин, удельный расход ВВ, замедления, контурное взрывание; AS 2187, ФНП."@ru ;
+  mc:layer "ogr" ;
+  mc:inLayer mc:Layer_ogr .
+
+mc:C_explosive a owl:Class, mc:Class ;
+  skos:prefLabel "Взрывчатое вещество"@ru ;
+  skos:definition "Тип ВВ, партия, склад, условия хранения: UN ADR класс 1, AS 2187, ФНП по ВМ."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_criticalcontrol a owl:Class, mc:Class ;
+  skos:prefLabel "Критический контроль"@ru ;
+  skos:definition "ICMM Critical Control Management: барьеры против катастрофических событий, проверка работоспособности."@ru ;
+  mc:layer "org" ;
+  mc:inLayer mc:Layer_org .
+
+mc:C_incidentclass a owl:Class, mc:Class ;
+  skos:prefLabel "Класс происшествия"@ru ;
+  skos:definition "ISO 19434:2017 — классификация горных аварий и происшествий."@ru ;
+  mc:layer "org" ;
+  mc:inLayer mc:Layer_org .
+
+mc:C_closure a owl:Class, mc:Class ;
+  skos:prefLabel "Закрытие и рекультивация"@ru ;
+  skos:definition "ISO 20305:2020 — словарь и практика закрытия; план рекультивации, финансовое обеспечение."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_automation a owl:Class, mc:Class ;
+  skos:prefLabel "Автономная система"@ru ;
+  skos:definition "ISO 17757:2019 — безопасность автономных и полуавтономных горных машин; ISO/TC 82/SC 8."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_shaft a owl:Class, mc:Class ;
+  skos:prefLabel "Шахтный ствол"@ru ;
+  skos:definition "ISO 19426 (части 1–7): конструкции стволов, нагрузки, крепление, армировка."@ru ;
+  mc:layer "pgr" ;
+  mc:inLayer mc:Layer_pgr .
+
+mc:C_reconciliation a owl:Class, mc:Class ;
+  skos:prefLabel "Сверка план–факт"@ru ;
+  skos:definition "Resource reconciliation: руда, содержание, извлечение — план/факт по смене, месяцу, блоку."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_esgmetric a owl:Class, mc:Class ;
+  skos:prefLabel "ESG-показатель"@ru ;
+  skos:definition "ICMM Performance Expectations, GISTM (хвостохранилища), ISO 14001/45001/50001, GHG Protocol."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_resourcecat a owl:Class, mc:Class ;
+  skos:prefLabel "Категория ресурса"@ru ;
+  skos:definition "Measured / Indicated / Inferred (JORC 2012, CRIRSCO). Требует плотности, разубоживания и извлечения для перевода."@ru ;
+  mc:layer "base" ;
+  mc:inLayer mc:Layer_base .
+
+mc:C_reservecat a owl:Class, mc:Class ;
+  skos:prefLabel "Категория запаса"@ru ;
+  skos:definition "Proven / Probable; правило SHACL: Proven — только от Measured, Probable — от Indicated. JORC Table 1."@ru ;
+  mc:layer "base" ;
+  mc:inLayer mc:Layer_base .
+
+mc:C_slopemonitor a owl:Class, mc:Class ;
+  skos:prefLabel "Мониторинг борта"@ru ;
+  skos:definition "Деформации, трещины, пороги: скорость 3 мм/сут — предупреждение, 10 мм/сут — остановка. RMR/Q/GSI."@ru ;
+  mc:layer "geo" ;
+  mc:inLayer mc:Layer_geo .
+
+mc:C_taildam a owl:Class, mc:Class ;
+  skos:prefLabel "Дамба хвостохранилища"@ru ;
+  skos:definition "GISTM: устойчивость, фильтрация, дренаж, аварийные сценарии прорыва."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_taildrain a owl:Class, mc:Class ;
+  skos:prefLabel "Дренаж и пьезометры"@ru ;
+  skos:definition "Пьезометрические уровни, дренажные скважины, качество воды под дамбой."@ru ;
+  mc:layer "of" ;
+  mc:inLayer mc:Layer_of .
+
+mc:C_ghgemission a owl:Class, mc:Class ;
+  skos:prefLabel "Выбросы GHG"@ru ;
+  skos:definition "Scope 1 (дизель техники), Scope 2 (электричество), вода и энергоёмкость на тонну — GHG Protocol."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+mc:C_constraint a owl:Class, mc:Class ;
+  skos:prefLabel "SHACL-ограничение"@ru ;
+  skos:definition "Формальное правило: кардинальность, обязательная связь, запрет цикла, допустимые классы."@ru ;
+  mc:layer "asu" ;
+  mc:inLayer mc:Layer_asu .
+
+_:rel0 a mc:Relation ;
+  mc:source mc:C_contour ;
+  mc:target mc:C_site ;
+  mc:predicate "включает" ;
+  mc:relIndex 0 .
+
+_:rel1 a mc:Relation ;
+  mc:source mc:C_site ;
+  mc:target mc:C_section ;
+  mc:predicate "включает" ;
+  mc:relIndex 1 .
+
+_:rel2 a mc:Relation ;
+  mc:source mc:C_section ;
+  mc:target mc:C_equipment ;
+  mc:predicate "содержит" ;
+  mc:relIndex 2 .
+
+_:rel3 a mc:Relation ;
+  mc:source mc:C_standard ;
+  mc:target mc:C_doc ;
+  mc:predicate "определяет" ;
+  mc:relIndex 3 .
+
+_:rel4 a mc:Relation ;
+  mc:source mc:C_section ;
+  mc:target mc:C_bottleneck ;
+  mc:predicate "имеет ограничение" ;
+  mc:relIndex 4 .
+
+_:rel5 a mc:Relation ;
+  mc:source mc:C_deposit ;
+  mc:target mc:C_blockmodel ;
+  mc:predicate "содержит" ;
+  mc:relIndex 5 .
+
+_:rel6 a mc:Relation ;
+  mc:source mc:C_blockmodel ;
+  mc:target mc:C_block ;
+  mc:predicate "состоит из" ;
+  mc:relIndex 6 .
+
+_:rel7 a mc:Relation ;
+  mc:source mc:C_block ;
+  mc:target mc:C_stratum ;
+  mc:predicate "принадлежит" ;
+  mc:relIndex 7 .
+
+_:rel8 a mc:Relation ;
+  mc:source mc:C_block ;
+  mc:target mc:C_lithology ;
+  mc:predicate "имеет" ;
+  mc:relIndex 8 .
+
+_:rel9 a mc:Relation ;
+  mc:source mc:C_block ;
+  mc:target mc:C_oreclass ;
+  mc:predicate "имеет" ;
+  mc:relIndex 9 .
+
+_:rel10 a mc:Relation ;
+  mc:source mc:C_oreclass ;
+  mc:target mc:C_reserve ;
+  mc:predicate "определяет" ;
+  mc:relIndex 10 .
+
+_:rel11 a mc:Relation ;
+  mc:source mc:C_stratum ;
+  mc:target mc:C_gsurface ;
+  mc:predicate "ограничен" ;
+  mc:relIndex 11 .
+
+_:rel12 a mc:Relation ;
+  mc:source mc:C_stratum ;
+  mc:target mc:C_fault ;
+  mc:predicate "смещён" ;
+  mc:relIndex 12 .
+
+_:rel13 a mc:Relation ;
+  mc:source mc:C_borehole ;
+  mc:target mc:C_stratum ;
+  mc:predicate "пересекает" ;
+  mc:relIndex 13 .
+
+_:rel14 a mc:Relation ;
+  mc:source mc:C_borehole ;
+  mc:target mc:C_interval ;
+  mc:predicate "состоит из" ;
+  mc:relIndex 14 .
+
+_:rel15 a mc:Relation ;
+  mc:source mc:C_interval ;
+  mc:target mc:C_sample ;
+  mc:predicate "имеет" ;
+  mc:relIndex 15 .
+
+_:rel16 a mc:Relation ;
+  mc:source mc:C_sample ;
+  mc:target mc:C_assay ;
+  mc:predicate "имеет" ;
+  mc:relIndex 16 .
+
+_:rel17 a mc:Relation ;
+  mc:source mc:C_assay ;
+  mc:target mc:C_parameter ;
+  mc:predicate "измеряет" ;
+  mc:relIndex 17 .
+
+_:rel18 a mc:Relation ;
+  mc:source mc:C_assay ;
+  mc:target mc:C_gradeclass ;
+  mc:predicate "определяет" ;
+  mc:relIndex 18 .
+
+_:rel19 a mc:Relation ;
+  mc:source mc:C_block ;
+  mc:target mc:C_blastblock ;
+  mc:predicate "нарезается в" ;
+  mc:relIndex 19 .
+
+_:rel20 a mc:Relation ;
+  mc:source mc:C_blastblock ;
+  mc:target mc:C_bench ;
+  mc:predicate "входит в" ;
+  mc:relIndex 20 .
+
+_:rel21 a mc:Relation ;
+  mc:source mc:C_bench ;
+  mc:target mc:C_pit ;
+  mc:predicate "входит в" ;
+  mc:relIndex 21 .
+
+_:rel22 a mc:Relation ;
+  mc:source mc:C_blast ;
+  mc:target mc:C_blastblock ;
+  mc:predicate "разрушает" ;
+  mc:relIndex 22 .
+
+_:rel23 a mc:Relation ;
+  mc:source mc:C_face ;
+  mc:target mc:C_blastblock ;
+  mc:predicate "отрабатывает" ;
+  mc:relIndex 23 .
+
+_:rel24 a mc:Relation ;
+  mc:source mc:C_excavator ;
+  mc:target mc:C_face ;
+  mc:predicate "работает в" ;
+  mc:relIndex 24 .
+
+_:rel25 a mc:Relation ;
+  mc:source mc:C_excavator ;
+  mc:target mc:C_dumptruck ;
+  mc:predicate "грузит" ;
+  mc:relIndex 25 .
+
+_:rel26 a mc:Relation ;
+  mc:source mc:C_dumptruck ;
+  mc:target mc:C_road ;
+  mc:predicate "движется по" ;
+  mc:relIndex 26 .
+
+_:rel27 a mc:Relation ;
+  mc:source mc:C_dumptruck ;
+  mc:target mc:C_dump ;
+  mc:predicate "везёт в" ;
+  mc:relIndex 27 .
+
+_:rel28 a mc:Relation ;
+  mc:source mc:C_dumptruck ;
+  mc:target mc:C_stockpile ;
+  mc:predicate "везёт в" ;
+  mc:relIndex 28 .
+
+_:rel29 a mc:Relation ;
+  mc:source mc:C_excavator ;
+  mc:target mc:C_overburden ;
+  mc:predicate "вынимает" ;
+  mc:relIndex 29 .
+
+_:rel30 a mc:Relation ;
+  mc:source mc:C_overburden ;
+  mc:target mc:C_dump ;
+  mc:predicate "вывозится в" ;
+  mc:relIndex 30 .
+
+_:rel31 a mc:Relation ;
+  mc:source mc:C_stockpile ;
+  mc:target mc:C_flow ;
+  mc:predicate "питает" ;
+  mc:relIndex 31 .
+
+_:rel32 a mc:Relation ;
+  mc:source mc:C_flow ;
+  mc:target mc:C_route ;
+  mc:predicate "идёт по" ;
+  mc:relIndex 32 .
+
+_:rel33 a mc:Relation ;
+  mc:source mc:C_flow ;
+  mc:target mc:C_destination ;
+  mc:predicate "имеет" ;
+  mc:relIndex 33 .
+
+_:rel34 a mc:Relation ;
+  mc:source mc:C_flow ;
+  mc:target mc:C_throughput ;
+  mc:predicate "ограничен" ;
+  mc:relIndex 34 .
+
+_:rel35 a mc:Relation ;
+  mc:source mc:C_flow ;
+  mc:target mc:C_balance ;
+  mc:predicate "входит в" ;
+  mc:relIndex 35 .
+
+_:rel36 a mc:Relation ;
+  mc:source mc:C_mine ;
+  mc:target mc:C_stope ;
+  mc:predicate "содержит" ;
+  mc:relIndex 36 .
+
+_:rel37 a mc:Relation ;
+  mc:source mc:C_stope ;
+  mc:target mc:C_pdm ;
+  mc:predicate "обслуживается" ;
+  mc:relIndex 37 .
+
+_:rel38 a mc:Relation ;
+  mc:source mc:C_pdm ;
+  mc:target mc:C_skip ;
+  mc:predicate "доставляет" ;
+  mc:relIndex 38 .
+
+_:rel39 a mc:Relation ;
+  mc:source mc:C_skip ;
+  mc:target mc:C_hoist ;
+  mc:predicate "часть" ;
+  mc:relIndex 39 .
+
+_:rel40 a mc:Relation ;
+  mc:source mc:C_hoist ;
+  mc:target mc:C_ore ;
+  mc:predicate "поднимает" ;
+  mc:relIndex 40 .
+
+_:rel41 a mc:Relation ;
+  mc:source mc:C_ventilation ;
+  mc:target mc:C_stope ;
+  mc:predicate "проветривает" ;
+  mc:relIndex 41 .
+
+_:rel42 a mc:Relation ;
+  mc:source mc:C_ore ;
+  mc:target mc:C_stockpile ;
+  mc:predicate "накапливается на" ;
+  mc:relIndex 42 .
+
+_:rel43 a mc:Relation ;
+  mc:source mc:C_ore ;
+  mc:target mc:C_flow ;
+  mc:predicate "образует" ;
+  mc:relIndex 43 .
+
+_:rel44 a mc:Relation ;
+  mc:source mc:C_flow ;
+  mc:target mc:C_crusher ;
+  mc:predicate "направлен в" ;
+  mc:relIndex 44 .
+
+_:rel45 a mc:Relation ;
+  mc:source mc:C_plant ;
+  mc:target mc:C_crusher ;
+  mc:predicate "включает" ;
+  mc:relIndex 45 .
+
+_:rel46 a mc:Relation ;
+  mc:source mc:C_plant ;
+  mc:target mc:C_mill ;
+  mc:predicate "включает" ;
+  mc:relIndex 46 .
+
+_:rel47 a mc:Relation ;
+  mc:source mc:C_crusher ;
+  mc:target mc:C_mill ;
+  mc:predicate "дробит до" ;
+  mc:relIndex 47 .
+
+_:rel48 a mc:Relation ;
+  mc:source mc:C_mill ;
+  mc:target mc:C_cyclone ;
+  mc:predicate "классифицируется" ;
+  mc:relIndex 48 .
+
+_:rel49 a mc:Relation ;
+  mc:source mc:C_cyclone ;
+  mc:target mc:C_flotation ;
+  mc:predicate "идёт в" ;
+  mc:relIndex 49 .
+
+_:rel50 a mc:Relation ;
+  mc:source mc:C_flotation ;
+  mc:target mc:C_sorption ;
+  mc:predicate "концентрат в" ;
+  mc:relIndex 50 .
+
+_:rel51 a mc:Relation ;
+  mc:source mc:C_sorption ;
+  mc:target mc:C_desorption ;
+  mc:predicate "насыщенный уголь в" ;
+  mc:relIndex 51 .
+
+_:rel52 a mc:Relation ;
+  mc:source mc:C_desorption ;
+  mc:target mc:C_gold ;
+  mc:predicate "даёт" ;
+  mc:relIndex 52 .
+
+_:rel53 a mc:Relation ;
+  mc:source mc:C_flotation ;
+  mc:target mc:C_thickener ;
+  mc:predicate "хвосты в" ;
+  mc:relIndex 53 .
+
+_:rel54 a mc:Relation ;
+  mc:source mc:C_thickener ;
+  mc:target mc:C_tails ;
+  mc:predicate "сгущает" ;
+  mc:relIndex 54 .
+
+_:rel55 a mc:Relation ;
+  mc:source mc:C_reagent ;
+  mc:target mc:C_flotation ;
+  mc:predicate "добавляется в" ;
+  mc:relIndex 55 .
+
+_:rel56 a mc:Relation ;
+  mc:source mc:C_reagent ;
+  mc:target mc:C_sorption ;
+  mc:predicate "добавляется в" ;
+  mc:relIndex 56 .
+
+_:rel57 a mc:Relation ;
+  mc:source mc:C_mill ;
+  mc:target mc:C_recovery ;
+  mc:predicate "определяет" ;
+  mc:relIndex 57 .
+
+_:rel58 a mc:Relation ;
+  mc:source mc:C_blend ;
+  mc:target mc:C_crusher ;
+  mc:predicate "шихтует" ;
+  mc:relIndex 58 .
+
+_:rel59 a mc:Relation ;
+  mc:source mc:C_stockpile ;
+  mc:target mc:C_blend ;
+  mc:predicate "входит в" ;
+  mc:relIndex 59 .
+
+_:rel60 a mc:Relation ;
+  mc:source mc:C_flow ;
+  mc:target mc:C_assay ;
+  mc:predicate "опробуется" ;
+  mc:relIndex 60 .
+
+_:rel61 a mc:Relation ;
+  mc:source mc:C_crusher ;
+  mc:target mc:C_parameter ;
+  mc:predicate "контролирует" ;
+  mc:relIndex 61 .
+
+_:rel62 a mc:Relation ;
+  mc:source mc:C_limit ;
+  mc:target mc:C_parameter ;
+  mc:predicate "ограничивает" ;
+  mc:relIndex 62 .
+
+_:rel63 a mc:Relation ;
+  mc:source mc:C_equipment ;
+  mc:target mc:C_subunit ;
+  mc:predicate "состоит из" ;
+  mc:relIndex 63 .
+
+_:rel64 a mc:Relation ;
+  mc:source mc:C_subunit ;
+  mc:target mc:C_component ;
+  mc:predicate "состоит из" ;
+  mc:relIndex 64 .
+
+_:rel65 a mc:Relation ;
+  mc:source mc:C_component ;
+  mc:target mc:C_part ;
+  mc:predicate "состоит из" ;
+  mc:relIndex 65 .
+
+_:rel66 a mc:Relation ;
+  mc:source mc:C_equipment ;
+  mc:target mc:C_sensor ;
+  mc:predicate "оснащён" ;
+  mc:relIndex 66 .
+
+_:rel67 a mc:Relation ;
+  mc:source mc:C_sensor ;
+  mc:target mc:C_parameter ;
+  mc:predicate "измеряет" ;
+  mc:relIndex 67 .
+
+_:rel68 a mc:Relation ;
+  mc:source mc:C_equipment ;
+  mc:target mc:C_ppr ;
+  mc:predicate "имеет план" ;
+  mc:relIndex 68 .
+
+_:rel69 a mc:Relation ;
+  mc:source mc:C_equipment ;
+  mc:target mc:C_failure ;
+  mc:predicate "имеет отказ" ;
+  mc:relIndex 69 .
+
+_:rel70 a mc:Relation ;
+  mc:source mc:C_failure ;
+  mc:target mc:C_fmode ;
+  mc:predicate "проявляет режим" ;
+  mc:relIndex 70 .
+
+_:rel71 a mc:Relation ;
+  mc:source mc:C_fmode ;
+  mc:target mc:C_fcause ;
+  mc:predicate "причина" ;
+  mc:relIndex 71 .
+
+_:rel72 a mc:Relation ;
+  mc:source mc:C_fcause ;
+  mc:target mc:C_fmech ;
+  mc:predicate "механизм" ;
+  mc:relIndex 72 .
+
+_:rel73 a mc:Relation ;
+  mc:source mc:C_failure ;
+  mc:target mc:C_downtime ;
+  mc:predicate "вызывает" ;
+  mc:relIndex 73 .
+
+_:rel74 a mc:Relation ;
+  mc:source mc:C_failure ;
+  mc:target mc:C_workorder ;
+  mc:predicate "порождает" ;
+  mc:relIndex 74 .
+
+_:rel75 a mc:Relation ;
+  mc:source mc:C_workorder ;
+  mc:target mc:C_spare ;
+  mc:predicate "использует" ;
+  mc:relIndex 75 .
+
+_:rel76 a mc:Relation ;
+  mc:source mc:C_workorder ;
+  mc:target mc:C_role ;
+  mc:predicate "назначает" ;
+  mc:relIndex 76 .
+
+_:rel77 a mc:Relation ;
+  mc:source mc:C_equipment ;
+  mc:target mc:C_kpi ;
+  mc:predicate "измеряется" ;
+  mc:relIndex 77 .
+
+_:rel78 a mc:Relation ;
+  mc:source mc:C_bottleneck ;
+  mc:target mc:C_loss ;
+  mc:predicate "вызывает" ;
+  mc:relIndex 78 .
+
+_:rel79 a mc:Relation ;
+  mc:source mc:C_loss ;
+  mc:target mc:C_kpi ;
+  mc:predicate "снижает" ;
+  mc:relIndex 79 .
+
+_:rel80 a mc:Relation ;
+  mc:source mc:C_measure ;
+  mc:target mc:C_bottleneck ;
+  mc:predicate "снимает" ;
+  mc:relIndex 80 .
+
+_:rel81 a mc:Relation ;
+  mc:source mc:C_decision ;
+  mc:target mc:C_measure ;
+  mc:predicate "подтверждает" ;
+  mc:relIndex 81 .
+
+_:rel82 a mc:Relation ;
+  mc:source mc:C_memory ;
+  mc:target mc:C_decision ;
+  mc:predicate "хранит" ;
+  mc:relIndex 82 .
+
+_:rel83 a mc:Relation ;
+  mc:source mc:C_measure ;
+  mc:target mc:C_doc ;
+  mc:predicate "обоснована" ;
+  mc:relIndex 83 .
+
+_:rel84 a mc:Relation ;
+  mc:source mc:C_agent ;
+  mc:target mc:C_measure ;
+  mc:predicate "предлагает" ;
+  mc:relIndex 84 .
+
+_:rel85 a mc:Relation ;
+  mc:source mc:C_agent ;
+  mc:target mc:C_loss ;
+  mc:predicate "объясняет" ;
+  mc:relIndex 85 .
+
+_:rel86 a mc:Relation ;
+  mc:source mc:C_scenario ;
+  mc:target mc:C_measure ;
+  mc:predicate "оценивает" ;
+  mc:relIndex 86 .
+
+_:rel87 a mc:Relation ;
+  mc:source mc:C_scenario ;
+  mc:target mc:C_loss ;
+  mc:predicate "пересчитывает" ;
+  mc:relIndex 87 .
+
+_:rel88 a mc:Relation ;
+  mc:source mc:C_report ;
+  mc:target mc:C_kpi ;
+  mc:predicate "агрегирует" ;
+  mc:relIndex 88 .
+
+_:rel89 a mc:Relation ;
+  mc:source mc:C_role ;
+  mc:target mc:C_measure ;
+  mc:predicate "выполняет" ;
+  mc:relIndex 89 .
+
+_:rel90 a mc:Relation ;
+  mc:source mc:C_excavator ;
+  mc:target mc:C_equipment ;
+  mc:predicate "является" ;
+  mc:relIndex 90 .
+
+_:rel91 a mc:Relation ;
+  mc:source mc:C_mill ;
+  mc:target mc:C_equipment ;
+  mc:predicate "является" ;
+  mc:relIndex 91 .
+
+_:rel92 a mc:Relation ;
+  mc:source mc:C_ventilation ;
+  mc:target mc:C_equipment ;
+  mc:predicate "является" ;
+  mc:relIndex 92 .
+
+_:rel93 a mc:Relation ;
+  mc:source mc:C_crusher ;
+  mc:target mc:C_equipment ;
+  mc:predicate "является" ;
+  mc:relIndex 93 .
+
+_:rel94 a mc:Relation ;
+  mc:source mc:C_pdm ;
+  mc:target mc:C_equipment ;
+  mc:predicate "является" ;
+  mc:relIndex 94 .
+
+_:rel95 a mc:Relation ;
+  mc:source mc:C_dumptruck ;
+  mc:target mc:C_equipment ;
+  mc:predicate "является" ;
+  mc:relIndex 95 .
+
+_:rel96 a mc:Relation ;
+  mc:source mc:C_survey ;
+  mc:target mc:C_pit ;
+  mc:predicate "измеряет" ;
+  mc:relIndex 96 .
+
+_:rel97 a mc:Relation ;
+  mc:source mc:C_survey ;
+  mc:target mc:C_bench ;
+  mc:predicate "измеряет" ;
+  mc:relIndex 97 .
+
+_:rel98 a mc:Relation ;
+  mc:source mc:C_mineplan ;
+  mc:target mc:C_bench ;
+  mc:predicate "планирует" ;
+  mc:relIndex 98 .
+
+_:rel99 a mc:Relation ;
+  mc:source mc:C_schedule ;
+  mc:target mc:C_shift ;
+  mc:predicate "планирует" ;
+  mc:relIndex 99 .
+
+_:rel100 a mc:Relation ;
+  mc:source mc:C_deposit ;
+  mc:target mc:C_orebody ;
+  mc:predicate "включает" ;
+  mc:relIndex 100 .
+
+_:rel101 a mc:Relation ;
+  mc:source mc:C_orebody ;
+  mc:target mc:C_block ;
+  mc:predicate "оценён через" ;
+  mc:relIndex 101 .
+
+_:rel102 a mc:Relation ;
+  mc:source mc:C_block ;
+  mc:target mc:C_blockattr ;
+  mc:predicate "имеет" ;
+  mc:relIndex 102 .
+
+_:rel103 a mc:Relation ;
+  mc:source mc:C_geostat ;
+  mc:target mc:C_block ;
+  mc:predicate "оценивает" ;
+  mc:relIndex 103 .
+
+_:rel104 a mc:Relation ;
+  mc:source mc:C_blastblock ;
+  mc:target mc:C_drillhole ;
+  mc:predicate "бурится скважинами" ;
+  mc:relIndex 104 .
+
+_:rel105 a mc:Relation ;
+  mc:source mc:C_drillhole ;
+  mc:target mc:C_charge ;
+  mc:predicate "содержит" ;
+  mc:relIndex 105 .
+
+_:rel106 a mc:Relation ;
+  mc:source mc:C_charge ;
+  mc:target mc:C_delay ;
+  mc:predicate "взрывается по" ;
+  mc:relIndex 106 .
+
+_:rel107 a mc:Relation ;
+  mc:source mc:C_blast ;
+  mc:target mc:C_fragmentation ;
+  mc:predicate "определяет" ;
+  mc:relIndex 107 .
+
+_:rel108 a mc:Relation ;
+  mc:source mc:C_fragmentation ;
+  mc:target mc:C_crusher ;
+  mc:predicate "влияет на" ;
+  mc:relIndex 108 .
+
+_:rel109 a mc:Relation ;
+  mc:source mc:C_fragmentation ;
+  mc:target mc:C_mill ;
+  mc:predicate "влияет на" ;
+  mc:relIndex 109 .
+
+_:rel110 a mc:Relation ;
+  mc:source mc:C_dumptruck ;
+  mc:target mc:C_haulcycle ;
+  mc:predicate "выполняет" ;
+  mc:relIndex 110 .
+
+_:rel111 a mc:Relation ;
+  mc:source mc:C_excavator ;
+  mc:target mc:C_haulcycle ;
+  mc:predicate "начинает" ;
+  mc:relIndex 111 .
+
+_:rel112 a mc:Relation ;
+  mc:source mc:C_haulcycle ;
+  mc:target mc:C_destination ;
+  mc:predicate "завершается в" ;
+  mc:relIndex 112 .
+
+_:rel113 a mc:Relation ;
+  mc:source mc:C_dump ;
+  mc:target mc:C_dozer ;
+  mc:predicate "планируется" ;
+  mc:relIndex 113 .
+
+_:rel114 a mc:Relation ;
+  mc:source mc:C_stockpile ;
+  mc:target mc:C_dozer ;
+  mc:predicate "планируется" ;
+  mc:relIndex 114 .
+
+_:rel115 a mc:Relation ;
+  mc:source mc:C_stope ;
+  mc:target mc:C_orepass ;
+  mc:predicate "выпускает в" ;
+  mc:relIndex 115 .
+
+_:rel116 a mc:Relation ;
+  mc:source mc:C_orepass ;
+  mc:target mc:C_skip ;
+  mc:predicate "питает" ;
+  mc:relIndex 116 .
+
+_:rel117 a mc:Relation ;
+  mc:source mc:C_drift ;
+  mc:target mc:C_stope ;
+  mc:predicate "подводит к" ;
+  mc:relIndex 117 .
+
+_:rel118 a mc:Relation ;
+  mc:source mc:C_dewatering ;
+  mc:target mc:C_mine ;
+  mc:predicate "осушает" ;
+  mc:relIndex 118 .
+
+_:rel119 a mc:Relation ;
+  mc:source mc:C_conveyor ;
+  mc:target mc:C_crusher ;
+  mc:predicate "подаёт в" ;
+  mc:relIndex 119 .
+
+_:rel120 a mc:Relation ;
+  mc:source mc:C_rail ;
+  mc:target mc:C_stockpile ;
+  mc:predicate "возит на" ;
+  mc:relIndex 120 .
+
+_:rel121 a mc:Relation ;
+  mc:source mc:C_stockyard ;
+  mc:target mc:C_stockpile ;
+  mc:predicate "усредняет" ;
+  mc:relIndex 121 .
+
+_:rel122 a mc:Relation ;
+  mc:source mc:C_reclaim ;
+  mc:target mc:C_crusher ;
+  mc:predicate "подаёт в" ;
+  mc:relIndex 122 .
+
+_:rel123 a mc:Relation ;
+  mc:source mc:C_flow ;
+  mc:target mc:C_lossflow ;
+  mc:predicate "имеет потери" ;
+  mc:relIndex 123 .
+
+_:rel124 a mc:Relation ;
+  mc:source mc:C_mill ;
+  mc:target mc:C_grindclass ;
+  mc:predicate "определяет" ;
+  mc:relIndex 124 .
+
+_:rel125 a mc:Relation ;
+  mc:source mc:C_sag ;
+  mc:target mc:C_mill ;
+  mc:predicate "предшествует" ;
+  mc:relIndex 125 .
+
+_:rel126 a mc:Relation ;
+  mc:source mc:C_flotation ;
+  mc:target mc:C_flotcell ;
+  mc:predicate "состоит из" ;
+  mc:relIndex 126 .
+
+_:rel127 a mc:Relation ;
+  mc:source mc:C_desorption ;
+  mc:target mc:C_goldroom ;
+  mc:predicate "доводит в" ;
+  mc:relIndex 127 .
+
+_:rel128 a mc:Relation ;
+  mc:source mc:C_tails ;
+  mc:target mc:C_tailsdam ;
+  mc:predicate "складируются в" ;
+  mc:relIndex 128 .
+
+_:rel129 a mc:Relation ;
+  mc:source mc:C_pump ;
+  mc:target mc:C_mill ;
+  mc:predicate "обслуживает" ;
+  mc:relIndex 129 .
+
+_:rel130 a mc:Relation ;
+  mc:source mc:C_pump ;
+  mc:target mc:C_water ;
+  mc:predicate "перекачивает" ;
+  mc:relIndex 130 .
+
+_:rel131 a mc:Relation ;
+  mc:source mc:C_water ;
+  mc:target mc:C_mill ;
+  mc:predicate "используется" ;
+  mc:relIndex 131 .
+
+_:rel132 a mc:Relation ;
+  mc:source mc:C_energy ;
+  mc:target mc:C_equipment ;
+  mc:predicate "питает" ;
+  mc:relIndex 132 .
+
+_:rel133 a mc:Relation ;
+  mc:source mc:C_mill ;
+  mc:target mc:C_density ;
+  mc:predicate "контролирует" ;
+  mc:relIndex 133 .
+
+_:rel134 a mc:Relation ;
+  mc:source mc:C_reagent ;
+  mc:target mc:C_flotation ;
+  mc:predicate "реагент" ;
+  mc:relIndex 134 .
+
+_:rel135 a mc:Relation ;
+  mc:source mc:C_inspection ;
+  mc:target mc:C_workorder ;
+  mc:predicate "создаёт" ;
+  mc:relIndex 135 .
+
+_:rel136 a mc:Relation ;
+  mc:source mc:C_diagnostic ;
+  mc:target mc:C_telemetry ;
+  mc:predicate "использует" ;
+  mc:relIndex 136 .
+
+_:rel137 a mc:Relation ;
+  mc:source mc:C_telemetry ;
+  mc:target mc:C_sensor ;
+  mc:predicate "снимает" ;
+  mc:relIndex 137 .
+
+_:rel138 a mc:Relation ;
+  mc:source mc:C_telemetry ;
+  mc:target mc:C_datasource ;
+  mc:predicate "поступает из" ;
+  mc:relIndex 138 .
+
+_:rel139 a mc:Relation ;
+  mc:source mc:C_alert ;
+  mc:target mc:C_workorder ;
+  mc:predicate "порождает" ;
+  mc:relIndex 139 .
+
+_:rel140 a mc:Relation ;
+  mc:source mc:C_diagnostic ;
+  mc:target mc:C_forecast ;
+  mc:predicate "даёт" ;
+  mc:relIndex 140 .
+
+_:rel141 a mc:Relation ;
+  mc:source mc:C_kpi ;
+  mc:target mc:C_mtbf ;
+  mc:predicate "включает" ;
+  mc:relIndex 141 .
+
+_:rel142 a mc:Relation ;
+  mc:source mc:C_warehouse ;
+  mc:target mc:C_spare ;
+  mc:predicate "хранит" ;
+  mc:relIndex 142 .
+
+_:rel143 a mc:Relation ;
+  mc:source mc:C_mtbf ;
+  mc:target mc:C_equipment ;
+  mc:predicate "характеризует" ;
+  mc:relIndex 143 .
+
+_:rel144 a mc:Relation ;
+  mc:source mc:C_shift ;
+  mc:target mc:C_brigade ;
+  mc:predicate "включает" ;
+  mc:relIndex 144 .
+
+_:rel145 a mc:Relation ;
+  mc:source mc:C_brigade ;
+  mc:target mc:C_employee ;
+  mc:predicate "состоит из" ;
+  mc:relIndex 145 .
+
+_:rel146 a mc:Relation ;
+  mc:source mc:C_employee ;
+  mc:target mc:C_competence ;
+  mc:predicate "имеет" ;
+  mc:relIndex 146 .
+
+_:rel147 a mc:Relation ;
+  mc:source mc:C_training ;
+  mc:target mc:C_competence ;
+  mc:predicate "повышает" ;
+  mc:relIndex 147 .
+
+_:rel148 a mc:Relation ;
+  mc:source mc:C_safety ;
+  mc:target mc:C_workorder ;
+  mc:predicate "регламентирует" ;
+  mc:relIndex 148 .
+
+_:rel149 a mc:Relation ;
+  mc:source mc:C_incident ;
+  mc:target mc:C_risk ;
+  mc:predicate "фиксирует" ;
+  mc:relIndex 149 .
+
+_:rel150 a mc:Relation ;
+  mc:source mc:C_permit ;
+  mc:target mc:C_workorder ;
+  mc:predicate "допускает" ;
+  mc:relIndex 150 .
+
+_:rel151 a mc:Relation ;
+  mc:source mc:C_safety ;
+  mc:target mc:C_pit ;
+  mc:predicate "действует на" ;
+  mc:relIndex 151 .
+
+_:rel152 a mc:Relation ;
+  mc:source mc:C_shift ;
+  mc:target mc:C_workorder ;
+  mc:predicate "выдаёт" ;
+  mc:relIndex 152 .
+
+_:rel153 a mc:Relation ;
+  mc:source mc:C_datasource ;
+  mc:target mc:C_event ;
+  mc:predicate "поставляет" ;
+  mc:relIndex 153 .
+
+_:rel154 a mc:Relation ;
+  mc:source mc:C_event ;
+  mc:target mc:C_provenance ;
+  mc:predicate "описан" ;
+  mc:relIndex 154 .
+
+_:rel155 a mc:Relation ;
+  mc:source mc:C_provenance ;
+  mc:target mc:C_datasource ;
+  mc:predicate "указывает" ;
+  mc:relIndex 155 .
+
+_:rel156 a mc:Relation ;
+  mc:source mc:C_forecast ;
+  mc:target mc:C_model ;
+  mc:predicate "считает" ;
+  mc:relIndex 156 .
+
+_:rel157 a mc:Relation ;
+  mc:source mc:C_model ;
+  mc:target mc:C_forecast ;
+  mc:predicate "строит" ;
+  mc:relIndex 157 .
+
+_:rel158 a mc:Relation ;
+  mc:source mc:C_approval ;
+  mc:target mc:C_decision ;
+  mc:predicate "фиксирует" ;
+  mc:relIndex 158 .
+
+_:rel159 a mc:Relation ;
+  mc:source mc:C_lesson ;
+  mc:target mc:C_decision ;
+  mc:predicate "обобщает" ;
+  mc:relIndex 159 .
+
+_:rel160 a mc:Relation ;
+  mc:source mc:C_memoryrecord ;
+  mc:target mc:C_memory ;
+  mc:predicate "входит в" ;
+  mc:relIndex 160 .
+
+_:rel161 a mc:Relation ;
+  mc:source mc:C_memoryrecord ;
+  mc:target mc:C_provenance ;
+  mc:predicate "имеет" ;
+  mc:relIndex 161 .
+
+_:rel162 a mc:Relation ;
+  mc:source mc:C_integration ;
+  mc:target mc:C_datasource ;
+  mc:predicate "подключает" ;
+  mc:relIndex 162 .
+
+_:rel163 a mc:Relation ;
+  mc:source mc:C_alert ;
+  mc:target mc:C_agent ;
+  mc:predicate "получает" ;
+  mc:relIndex 163 .
+
+_:rel164 a mc:Relation ;
+  mc:source mc:C_shift ;
+  mc:target mc:C_kpi ;
+  mc:predicate "измеряется в" ;
+  mc:relIndex 164 .
+
+_:rel165 a mc:Relation ;
+  mc:source mc:C_resourceclass ;
+  mc:target mc:C_block ;
+  mc:predicate "классифицирует" ;
+  mc:relIndex 165 .
+
+_:rel166 a mc:Relation ;
+  mc:source mc:C_reserveestimate ;
+  mc:target mc:C_resourceclass ;
+  mc:predicate "присваивает" ;
+  mc:relIndex 166 .
+
+_:rel167 a mc:Relation ;
+  mc:source mc:C_reserveestimate ;
+  mc:target mc:C_blockmodel ;
+  mc:predicate "считает по" ;
+  mc:relIndex 167 .
+
+_:rel168 a mc:Relation ;
+  mc:source mc:C_reserveestimate ;
+  mc:target mc:C_doc ;
+  mc:predicate "оформляется как" ;
+  mc:relIndex 168 .
+
+_:rel169 a mc:Relation ;
+  mc:source mc:C_resourceclass ;
+  mc:target mc:C_oreclass ;
+  mc:predicate "уточняет" ;
+  mc:relIndex 169 .
+
+_:rel170 a mc:Relation ;
+  mc:source mc:C_rockmass ;
+  mc:target mc:C_slope ;
+  mc:predicate "характеризует" ;
+  mc:relIndex 170 .
+
+_:rel171 a mc:Relation ;
+  mc:source mc:C_rockmass ;
+  mc:target mc:C_bench ;
+  mc:predicate "характеризует" ;
+  mc:relIndex 171 .
+
+_:rel172 a mc:Relation ;
+  mc:source mc:C_rockmass ;
+  mc:target mc:C_drift ;
+  mc:predicate "характеризует" ;
+  mc:relIndex 172 .
+
+_:rel173 a mc:Relation ;
+  mc:source mc:C_rockmass ;
+  mc:target mc:C_stope ;
+  mc:predicate "характеризует" ;
+  mc:relIndex 173 .
+
+_:rel174 a mc:Relation ;
+  mc:source mc:C_slope ;
+  mc:target mc:C_pit ;
+  mc:predicate "формирует" ;
+  mc:relIndex 174 .
+
+_:rel175 a mc:Relation ;
+  mc:source mc:C_slope ;
+  mc:target mc:C_bench ;
+  mc:predicate "ограничивает" ;
+  mc:relIndex 175 .
+
+_:rel176 a mc:Relation ;
+  mc:source mc:C_blastdesign ;
+  mc:target mc:C_drillhole ;
+  mc:predicate "задаёт" ;
+  mc:relIndex 176 .
+
+_:rel177 a mc:Relation ;
+  mc:source mc:C_blastdesign ;
+  mc:target mc:C_charge ;
+  mc:predicate "задаёт" ;
+  mc:relIndex 177 .
+
+_:rel178 a mc:Relation ;
+  mc:source mc:C_blastdesign ;
+  mc:target mc:C_delay ;
+  mc:predicate "задаёт" ;
+  mc:relIndex 178 .
+
+_:rel179 a mc:Relation ;
+  mc:source mc:C_blastdesign ;
+  mc:target mc:C_fragmentation ;
+  mc:predicate "цель" ;
+  mc:relIndex 179 .
+
+_:rel180 a mc:Relation ;
+  mc:source mc:C_explosive ;
+  mc:target mc:C_charge ;
+  mc:predicate "заряжается в" ;
+  mc:relIndex 180 .
+
+_:rel181 a mc:Relation ;
+  mc:source mc:C_explosive ;
+  mc:target mc:C_warehouse ;
+  mc:predicate "хранится на" ;
+  mc:relIndex 181 .
+
+_:rel182 a mc:Relation ;
+  mc:source mc:C_explosive ;
+  mc:target mc:C_blastdesign ;
+  mc:predicate "применяется в" ;
+  mc:relIndex 182 .
+
+_:rel183 a mc:Relation ;
+  mc:source mc:C_criticalcontrol ;
+  mc:target mc:C_risk ;
+  mc:predicate "снижает" ;
+  mc:relIndex 183 .
+
+_:rel184 a mc:Relation ;
+  mc:source mc:C_criticalcontrol ;
+  mc:target mc:C_incident ;
+  mc:predicate "предотвращает" ;
+  mc:relIndex 184 .
+
+_:rel185 a mc:Relation ;
+  mc:source mc:C_criticalcontrol ;
+  mc:target mc:C_measure ;
+  mc:predicate "реализуется мерой" ;
+  mc:relIndex 185 .
+
+_:rel186 a mc:Relation ;
+  mc:source mc:C_criticalcontrol ;
+  mc:target mc:C_inspection ;
+  mc:predicate "проверяется" ;
+  mc:relIndex 186 .
+
+_:rel187 a mc:Relation ;
+  mc:source mc:C_incidentclass ;
+  mc:target mc:C_incident ;
+  mc:predicate "классифицирует" ;
+  mc:relIndex 187 .
+
+_:rel188 a mc:Relation ;
+  mc:source mc:C_incidentclass ;
+  mc:target mc:C_safety ;
+  mc:predicate "стандарт для" ;
+  mc:relIndex 188 .
+
+_:rel189 a mc:Relation ;
+  mc:source mc:C_closure ;
+  mc:target mc:C_site ;
+  mc:predicate "закрывает" ;
+  mc:relIndex 189 .
+
+_:rel190 a mc:Relation ;
+  mc:source mc:C_closure ;
+  mc:target mc:C_tailsdam ;
+  mc:predicate "рекультивирует" ;
+  mc:relIndex 190 .
+
+_:rel191 a mc:Relation ;
+  mc:source mc:C_closure ;
+  mc:target mc:C_water ;
+  mc:predicate "контролирует" ;
+  mc:relIndex 191 .
+
+_:rel192 a mc:Relation ;
+  mc:source mc:C_closure ;
+  mc:target mc:C_permit ;
+  mc:predicate "требует" ;
+  mc:relIndex 192 .
+
+_:rel193 a mc:Relation ;
+  mc:source mc:C_automation ;
+  mc:target mc:C_dumptruck ;
+  mc:predicate "автоматизирует" ;
+  mc:relIndex 193 .
+
+_:rel194 a mc:Relation ;
+  mc:source mc:C_automation ;
+  mc:target mc:C_drillhole ;
+  mc:predicate "автоматизирует" ;
+  mc:relIndex 194 .
+
+_:rel195 a mc:Relation ;
+  mc:source mc:C_automation ;
+  mc:target mc:C_safety ;
+  mc:predicate "регулирует" ;
+  mc:relIndex 195 .
+
+_:rel196 a mc:Relation ;
+  mc:source mc:C_automation ;
+  mc:target mc:C_haulcycle ;
+  mc:predicate "управляет" ;
+  mc:relIndex 196 .
+
+_:rel197 a mc:Relation ;
+  mc:source mc:C_shaft ;
+  mc:target mc:C_mine ;
+  mc:predicate "вскрывает" ;
+  mc:relIndex 197 .
+
+_:rel198 a mc:Relation ;
+  mc:source mc:C_shaft ;
+  mc:target mc:C_hoist ;
+  mc:predicate "оснащён" ;
+  mc:relIndex 198 .
+
+_:rel199 a mc:Relation ;
+  mc:source mc:C_shaft ;
+  mc:target mc:C_skip ;
+  mc:predicate "подъём по" ;
+  mc:relIndex 199 .
+
+_:rel200 a mc:Relation ;
+  mc:source mc:C_shaft ;
+  mc:target mc:C_ventilation ;
+  mc:predicate "подаёт воздух" ;
+  mc:relIndex 200 .
+
+_:rel201 a mc:Relation ;
+  mc:source mc:C_reconciliation ;
+  mc:target mc:C_mineplan ;
+  mc:predicate "сверяет" ;
+  mc:relIndex 201 .
+
+_:rel202 a mc:Relation ;
+  mc:source mc:C_reconciliation ;
+  mc:target mc:C_schedule ;
+  mc:predicate "сверяет" ;
+  mc:relIndex 202 .
+
+_:rel203 a mc:Relation ;
+  mc:source mc:C_reconciliation ;
+  mc:target mc:C_mill ;
+  mc:predicate "сверяет" ;
+  mc:relIndex 203 .
+
+_:rel204 a mc:Relation ;
+  mc:source mc:C_reconciliation ;
+  mc:target mc:C_block ;
+  mc:predicate "сверяет по" ;
+  mc:relIndex 204 .
+
+_:rel205 a mc:Relation ;
+  mc:source mc:C_esgmetric ;
+  mc:target mc:C_water ;
+  mc:predicate "измеряет" ;
+  mc:relIndex 205 .
+
+_:rel206 a mc:Relation ;
+  mc:source mc:C_esgmetric ;
+  mc:target mc:C_energy ;
+  mc:predicate "измеряет" ;
+  mc:relIndex 206 .
+
+_:rel207 a mc:Relation ;
+  mc:source mc:C_esgmetric ;
+  mc:target mc:C_tailsdam ;
+  mc:predicate "оценивает" ;
+  mc:relIndex 207 .
+
+_:rel208 a mc:Relation ;
+  mc:source mc:C_esgmetric ;
+  mc:target mc:C_report ;
+  mc:predicate "входит в" ;
+  mc:relIndex 208 .
+
+_:rel209 a mc:Relation ;
+  mc:source mc:C_resourcecat ;
+  mc:target mc:C_resourceclass ;
+  mc:predicate "уточняет" ;
+  mc:relIndex 209 .
+
+_:rel210 a mc:Relation ;
+  mc:source mc:C_resourcecat ;
+  mc:target mc:C_block ;
+  mc:predicate "присваивается" ;
+  mc:relIndex 210 .
+
+_:rel211 a mc:Relation ;
+  mc:source mc:C_reservecat ;
+  mc:target mc:C_reserve ;
+  mc:predicate "категория" ;
+  mc:relIndex 211 .
+
+_:rel212 a mc:Relation ;
+  mc:source mc:C_reservecat ;
+  mc:target mc:C_resourcecat ;
+  mc:predicate "переводит из" ;
+  mc:relIndex 212 .
+
+_:rel213 a mc:Relation ;
+  mc:source mc:C_reservecat ;
+  mc:target mc:C_reserveestimate ;
+  mc:predicate "утверждается в" ;
+  mc:relIndex 213 .
+
+_:rel214 a mc:Relation ;
+  mc:source mc:C_resourcecat ;
+  mc:target mc:C_reservecat ;
+  mc:predicate "основа для" ;
+  mc:relIndex 214 .
+
+_:rel215 a mc:Relation ;
+  mc:source mc:C_slopemonitor ;
+  mc:target mc:C_slope ;
+  mc:predicate "наблюдает" ;
+  mc:relIndex 215 .
+
+_:rel216 a mc:Relation ;
+  mc:source mc:C_slopemonitor ;
+  mc:target mc:C_sensor ;
+  mc:predicate "снимает" ;
+  mc:relIndex 216 .
+
+_:rel217 a mc:Relation ;
+  mc:source mc:C_slopemonitor ;
+  mc:target mc:C_alert ;
+  mc:predicate "порождает" ;
+  mc:relIndex 217 .
+
+_:rel218 a mc:Relation ;
+  mc:source mc:C_slopemonitor ;
+  mc:target mc:C_rockmass ;
+  mc:predicate "учитывает" ;
+  mc:relIndex 218 .
+
+_:rel219 a mc:Relation ;
+  mc:source mc:C_taildam ;
+  mc:target mc:C_tailsdam ;
+  mc:predicate "ограничивает" ;
+  mc:relIndex 219 .
+
+_:rel220 a mc:Relation ;
+  mc:source mc:C_taildrain ;
+  mc:target mc:C_taildam ;
+  mc:predicate "обслуживает" ;
+  mc:relIndex 220 .
+
+_:rel221 a mc:Relation ;
+  mc:source mc:C_taildrain ;
+  mc:target mc:C_sensor ;
+  mc:predicate "измеряет" ;
+  mc:relIndex 221 .
+
+_:rel222 a mc:Relation ;
+  mc:source mc:C_taildrain ;
+  mc:target mc:C_water ;
+  mc:predicate "контролирует" ;
+  mc:relIndex 222 .
+
+_:rel223 a mc:Relation ;
+  mc:source mc:C_ghgemission ;
+  mc:target mc:C_esgmetric ;
+  mc:predicate "детализирует" ;
+  mc:relIndex 223 .
+
+_:rel224 a mc:Relation ;
+  mc:source mc:C_ghgemission ;
+  mc:target mc:C_energy ;
+  mc:predicate "считает по" ;
+  mc:relIndex 224 .
+
+_:rel225 a mc:Relation ;
+  mc:source mc:C_ghgemission ;
+  mc:target mc:C_water ;
+  mc:predicate "считает по" ;
+  mc:relIndex 225 .
+
+_:rel226 a mc:Relation ;
+  mc:source mc:C_ghgemission ;
+  mc:target mc:C_equipment ;
+  mc:predicate "источник" ;
+  mc:relIndex 226 .
+
+_:rel227 a mc:Relation ;
+  mc:source mc:C_constraint ;
+  mc:target mc:C_standard ;
+  mc:predicate "формализует" ;
+  mc:relIndex 227 .
+
+_:rel228 a mc:Relation ;
+  mc:source mc:C_constraint ;
+  mc:target mc:C_resourcecat ;
+  mc:predicate "проверяет" ;
+  mc:relIndex 228 .
+
+_:rel229 a mc:Relation ;
+  mc:source mc:C_constraint ;
+  mc:target mc:C_provenance ;
+  mc:predicate "проверяет" ;
+  mc:relIndex 229 .
+
+_:rel230 a mc:Relation ;
+  mc:source mc:C_constraint ;
+  mc:target mc:C_memoryrecord ;
+  mc:predicate "проверяет" ;
+  mc:relIndex 230 .
+
+_:rel231 a mc:Relation ;
+  mc:source mc:C_permit ;
+  mc:target mc:C_blastdesign ;
+  mc:predicate "допускает" ;
+  mc:relIndex 231 .
+
+_:rel232 a mc:Relation ;
+  mc:source mc:C_permit ;
+  mc:target mc:C_explosive ;
+  mc:predicate "разрешает" ;
+  mc:relIndex 232 .
+
+_:rel233 a mc:Relation ;
+  mc:source mc:C_blastdesign ;
+  mc:target mc:C_explosive ;
+  mc:predicate "использует" ;
+  mc:relIndex 233 .
+
+_:rel234 a mc:Relation ;
+  mc:source mc:C_explosive ;
+  mc:target mc:C_permit ;
+  mc:predicate "требует" ;
+  mc:relIndex 234 .
+
+# Инстансы и правила запасов задаются в ontology/fixtures и проверяются SHACL (см. ontology/shapes.ttl).

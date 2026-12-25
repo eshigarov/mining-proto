@@ -1,0 +1,151 @@
+@prefix mc: <https://mining-proto.example/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# SHACL-контракт онтологии mining-proto.
+# Проверяется scripts/validate_ontology.py (pySHACL).
+# ============================================================
+
+mc:ClassShape a sh:NodeShape ;
+  sh:targetClass mc:Class ;
+  sh:name "Класс онтологии" ;
+  sh:property [
+    sh:path skos:prefLabel ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 2 ; sh:maxLength 80 ;
+    sh:message "Класс должен иметь ровно одно название (@ru, 2–80 символов)." ;
+  ] ;
+  sh:property [
+    sh:path skos:definition ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 10 ; sh:maxLength 600 ;
+    sh:message "Класс должен иметь определение (@ru, 10–600 символов)." ;
+  ] ;
+  sh:property [
+    sh:path mc:layer ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:in ( "base" "geo" "ogr" "pgr" "flow" "of" "toir" "org" "asu" ) ;
+    sh:message "Полоса класса должна быть одной из 9 допустимых." ;
+  ] ;
+  sh:property [
+    sh:path mc:inLayer ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:class mc:Layer ;
+    sh:message "Класс должен ссылаться на существующую полосу mc:Layer_*." ;
+  ] .
+
+mc:RelationShape a sh:NodeShape ;
+  sh:targetClass mc:Relation ;
+  sh:name "Связь онтологии" ;
+  sh:property [
+    sh:path mc:source ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+    sh:message "У связи должен быть ровно один источник (IRI)." ;
+  ] ;
+  sh:property [
+    sh:path mc:target ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+    sh:message "У связи должен быть ровно один приёмник (IRI)." ;
+  ] ;
+  sh:property [
+    sh:path mc:predicate ;
+    sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 2 ; sh:maxLength 60 ;
+    sh:message "У связи должно быть имя предиката (2–60 символов)." ;
+  ] ;
+  sh:sparql [
+    sh:message "Источник связи не является классом онтологии (owl:Class)." ;
+    sh:select """
+      PREFIX mc: <https://mining-proto.example/ontology#>
+      PREFIX owl: <http://www.w3.org/2002/07/owl#>
+      SELECT $this ?value WHERE {
+        $this mc:source ?value .
+        FILTER NOT EXISTS { ?value a owl:Class }
+      }
+    """ ;
+  ] ;
+  sh:sparql [
+    sh:message "Приёмник связи не является классом онтологии (owl:Class)." ;
+    sh:select """
+      PREFIX mc: <https://mining-proto.example/ontology#>
+      PREFIX owl: <http://www.w3.org/2002/07/owl#>
+      SELECT $this ?value WHERE {
+        $this mc:target ?value .
+        FILTER NOT EXISTS { ?value a owl:Class }
+      }
+    """ ;
+  ] ;
+  sh:sparql [
+    sh:message "Петля: связь класса с самим собой." ;
+    sh:select """
+      PREFIX mc: <https://mining-proto.example/ontology#>
+      PREFIX owl: <http://www.w3.org/2002/07/owl#>
+      SELECT $this WHERE {
+        $this mc:source ?s ; mc:target ?t .
+        FILTER(?s = ?t)
+      }
+    """ ;
+  ] .
+
+# Категории запасов/ресурсов: JORC 2012 / CRIRSCO, правило «Proven — только от Measured».
+mc:ReserveShape a sh:NodeShape ;
+  sh:targetClass mc:Reserve ;
+  sh:name "Запасы/ресурсы" ;
+  sh:property [
+    sh:path mc:category ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:in ( "Measured" "Indicated" "Inferred" "Proven" "Probable" ) ;
+    sh:message "Категория запасов/ресурсов должна быть из JORC/CRIRSCO." ;
+  ] ;
+  sh:sparql [
+    sh:message "Proven допустим только при наличии производящего Measured." ;
+    sh:select """
+      PREFIX mc: <https://mining-proto.example/ontology#>
+      PREFIX owl: <http://www.w3.org/2002/07/owl#>
+      SELECT $this WHERE {
+        $this mc:category "Proven" .
+        FILTER NOT EXISTS {
+          $this mc:derivedFrom ?r .
+          ?r mc:category "Measured" .
+        }
+      }
+    """ ;
+  ] ;
+  sh:sparql [
+    sh:message "Probable допустим только от Indicated или Measured." ;
+    sh:select """
+      PREFIX mc: <https://mining-proto.example/ontology#>
+      PREFIX owl: <http://www.w3.org/2002/07/owl#>
+      SELECT $this WHERE {
+        $this mc:category "Probable" .
+        FILTER NOT EXISTS {
+          $this mc:derivedFrom ?r .
+          ?r mc:category ?c .
+          FILTER(?c = "Indicated" || ?c = "Measured")
+        }
+      }
+    """ ;
+  ] .
+
+mc:ResourceShape a sh:NodeShape ;
+  sh:targetClass mc:Resource ;
+  sh:name "Ресурс" ;
+  sh:property [
+    sh:path mc:category ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:in ( "Measured" "Indicated" "Inferred" "Proven" "Probable" ) ;
+    sh:message "Категория ресурса должна быть из JORC/CRIRSCO." ;
+  ] .
+
+# Класс с правилом: объявлен ли категорийный класс? (мета-проверка полноты контракта)
+mc:OntologyMetaShape a sh:NodeShape ;
+  sh:targetNode mc:C_resourcecat, mc:C_reservecat, mc:C_constraint, mc:C_slopemonitor, mc:C_ghgemission, mc:C_taildam ;
+  sh:name "Новые классы ч.2 на месте" ;
+  sh:sparql [
+    sh:message "Обязательный класс отсутствует в онтологии." ;
+    sh:select """
+      PREFIX mc: <https://mining-proto.example/ontology#>
+      PREFIX owl: <http://www.w3.org/2002/07/owl#>
+      SELECT $this WHERE { FILTER NOT EXISTS { $this a owl:Class } }
+    """ ;
+  ] .

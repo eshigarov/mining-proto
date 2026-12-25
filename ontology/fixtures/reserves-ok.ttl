@@ -1,0 +1,8 @@
+@prefix mc: <https://mining-proto.example/ontology#> .
+mc:dep1 a mc:Deposit .
+mc:res_m a mc:Resource ; mc:category "Measured" .
+mc:res_i a mc:Resource ; mc:category "Indicated" .
+mc:res_inf a mc:Resource ; mc:category "Inferred" .
+mc:resv_p a mc:Reserve ; mc:category "Proven" ; mc:derivedFrom mc:res_m .
+mc:resv_q a mc:Reserve ; mc:category "Probable" ; mc:derivedFrom mc:res_i .
+mc:resv_p2 a mc:Reserve ; mc:category "Probable" ; mc:derivedFrom mc:res_m .
