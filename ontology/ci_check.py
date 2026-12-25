@@ -30,6 +30,19 @@ def main():
     caught = (not c_bad) and any("Proven" in x for x in m_bad)
     print("fixtures/reserves-bad:", "OK (violation caught)" if caught else "FAIL (rule not enforced)")
     bad = (not c) or (not c_ok) or (not caught)
+
+    abox_path = os.path.join(HERE, "abox.ttl")
+    shi_path = os.path.join(HERE, "shapes-instances.ttl")
+    if os.path.exists(abox_path) and os.path.exists(shi_path):
+        shapes2 = shapes + Graph().parse(shi_path, format="turtle")
+        abox = Graph().parse(abox_path, format="turtle")
+        c_ab, m_ab = run(shapes2, tbox + abox)
+        print("ABox SHACL:", "OK (%d triplets)" % len(abox) if c_ab else "FAIL (%d)" % len(m_ab))
+        for x in m_ab[:10]:
+            print("  -", x)
+        if not c_ab:
+            bad = True
+
     print("RESULT:", "FAIL" if bad else "PASS")
     sys.exit(1 if bad else 0)
 

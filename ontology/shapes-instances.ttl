@@ -1,0 +1,73 @@
+@prefix mc: <https://mining-proto.example/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# ============================================================
+# SHACL-формы для инстансов (ABox), собранных scripts/gen_abox.py.
+# Проверяется scripts/validate_abox.py (pySHACL).
+# ============================================================
+
+mc:AssetInstanceShape a sh:NodeShape ;
+  sh:targetClass mc:C_equipment ;
+  sh:name "Актив (equipment)" ;
+  sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 2 ] ;
+  sh:property [ sh:path mc:assetId ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^eq[0-9]+$" ] ;
+  sh:property [ sh:path mc:contour ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "ogr" "pgr" "of" ) ] ;
+  sh:property [ sh:path mc:health ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
+  sh:property [ sh:path mc:kio ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+  sh:property [ sh:path mc:criticality ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "A" "B" "C" ) ] ;
+  sh:property [ sh:path mc:kind ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:in ( "excavator" "truck" "dozer" "drill" "loader" "pdm" "jumbo" "mill" "crusher" "conveyor" "cyclone" "flot" "sorption" "pump_of" "pump_pgr" "skip" "fan" "filter" "thick" "equipment" ) ] .
+
+mc:FailureInstanceShape a sh:NodeShape ;
+  sh:targetClass mc:C_failure ;
+  sh:name "Отказ (failure)" ;
+  sh:property [ sh:path mc:asset ; sh:minCount 1 ; sh:maxCount 1 ; sh:class mc:C_equipment ] ;
+  sh:property [ sh:path mc:at ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path mc:mode ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 2 ] ;
+  sh:property [ sh:path mc:severity ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "низкая" "средняя" "высокая" "критическая" ) ] ;
+  sh:property [ sh:path mc:downtimeH ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] .
+
+mc:WorkorderInstanceShape a sh:NodeShape ;
+  sh:targetClass mc:C_workorder ;
+  sh:name "Наряд-заказ (workorder)" ;
+  sh:property [ sh:path mc:asset ; sh:minCount 1 ; sh:maxCount 1 ; sh:class mc:C_equipment ] ;
+  sh:property [ sh:path mc:at ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path mc:due ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path mc:status ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "новая" "в работе" "закрыта" ) ] ;
+  sh:property [ sh:path mc:woType ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 2 ] .
+
+mc:PprInstanceShape a sh:NodeShape ;
+  sh:targetClass mc:C_ppr ;
+  sh:name "ППР" ;
+  sh:property [ sh:path mc:asset ; sh:minCount 1 ; sh:maxCount 1 ; sh:class mc:C_equipment ] ;
+  sh:property [ sh:path mc:at ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path mc:status ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "в плане" "выполнено" "просрочено" ) ] ;
+  sh:property [ sh:path mc:pprKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 2 ] .
+
+mc:EventInstanceShape a sh:NodeShape ;
+  sh:targetClass mc:C_event ;
+  sh:name "Событие памяти (event)" ;
+  sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:minLength 2 ] ;
+  sh:property [ sh:path mc:at ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path mc:source ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 2 ] ;
+  sh:property [ sh:path mc:hasProvenance ; sh:minCount 1 ; sh:maxCount 1 ; sh:class mc:C_provenance ] ;
+  sh:property [ sh:path mc:topic ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:in ( "geo" "ogr" "pgr" "of" "flows" "toir" "failures" "quality" "rules" "team" "asu" ) ] .
+
+mc:ProvenanceShape a sh:NodeShape ;
+  sh:targetClass mc:C_provenance ;
+  sh:name "Провенанс (PROV-O)" ;
+  sh:property [ sh:path mc:source ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 2 ] .
+
+mc:BlastInstanceShape a sh:NodeShape ;
+  sh:targetClass mc:C_blast ;
+  sh:name "Взрыв (blast)" ;
+  sh:property [ sh:path mc:p80 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 50 ; sh:maxInclusive 400 ] .
+
+mc:BlockInstanceShape a sh:NodeShape ;
+  sh:targetClass mc:C_block ;
+  sh:name "Блок геомодели" ;
+  sh:property [ sh:path mc:au ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 10 ] ;
+  sh:property [ sh:path mc:oreClass ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "B" "C1" "C2" ) ] .
